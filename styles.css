@@ -613,6 +613,7 @@ html[data-theme="dark"] .pixel-character__outline {
 
 .ensnarlment-speech {
   position: absolute;
+  z-index: 5;
   right: 0;
   bottom: 82px;
   width: 176px;
@@ -1709,13 +1710,17 @@ html[data-theme="dark"] .button.primary {
   }
 
   .home-page .network-character--green {
-    top: clamp(26px, 3.08vh, 40px);
-    left: clamp(24px, 1.51vw, 44px);
+    top: max(40px, calc(50% - 300px));
+    left: max(40px, calc(50% - 820px));
   }
 
   .home-page .network-character-anchor--magenta {
-    right: clamp(24px, 1.51vw, 44px);
-    bottom: clamp(28px, 3.32vh, 44px);
+    right: max(40px, calc(50% - 820px));
+    bottom: max(40px, calc(50% - 300px));
+  }
+
+  .home-page .ensnarlment-speech {
+    bottom: calc(100% + 14px);
   }
 
   .home-page .profile h1 {
