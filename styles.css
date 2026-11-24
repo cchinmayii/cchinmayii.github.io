@@ -515,12 +515,11 @@ html[data-theme="dark"] .pixel-character__outline {
 
 @media (prefers-reduced-motion: no-preference) {
   .network-character:not(.is-tracking-pointer) .pixel-character__pupil {
-    animation: pixel-look-around 9s steps(1, end) infinite;
+    animation: pixel-look-around 20s steps(1, end) infinite;
   }
 
   .network-character--magenta:not(.is-tracking-pointer) .pixel-character__pupil {
-    animation-duration: 11s;
-    animation-delay: -3s;
+    animation-delay: -5s;
   }
 }
 
