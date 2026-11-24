@@ -652,25 +652,20 @@ if (ensnarlmentExperience) {
     trigger.addEventListener("click", () => activateNetwork(color));
   });
 
-  const gazeTargets = Object.values(triggers).map((trigger) => ({
-    trigger,
-    pupils: [...trigger.querySelectorAll(".pixel-character__pupil")],
-  }));
+  const gazeTargets = Object.values(triggers);
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let gazeFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
+  let pointer = null;
 
-  const centerEyes = () => {
+  const resetGaze = () => {
+    pointer = null;
     if (gazeFrame) {
       window.cancelAnimationFrame(gazeFrame);
       gazeFrame = 0;
     }
 
-    gazeTargets.forEach(({ pupils }) => {
-      pupils.forEach((pupil) => {
-        pupil.style.transform = "translate(0, 0)";
-      });
+    gazeTargets.forEach((trigger) => {
+      trigger.classList.remove("is-tracking-pointer");
     });
   };
 
@@ -679,37 +674,42 @@ if (ensnarlmentExperience) {
     const gazeRadius = Math.min(360, Math.max(260, window.innerWidth * 0.24));
     const maxPupilOffset = 2;
 
-    gazeTargets.forEach(({ trigger, pupils }) => {
+    gazeTargets.forEach((trigger) => {
       const bounds = trigger.getBoundingClientRect();
-      const deltaX = pointerX - (bounds.left + bounds.width / 2);
-      const deltaY = pointerY - (bounds.top + bounds.height / 2);
+      const deltaX = pointer.x - (bounds.left + bounds.width / 2);
+      const deltaY = pointer.y - (bounds.top + bounds.height / 2);
       const distance = Math.hypot(deltaX, deltaY);
+      const isTracking = distance <= gazeRadius;
       let offsetX = 0;
       let offsetY = 0;
 
-      if (distance > 0 && distance <= gazeRadius) {
+      if (isTracking && distance > 0) {
         const proximity = 1 - distance / gazeRadius;
         const strength = maxPupilOffset * (0.55 + proximity * 0.45);
         offsetX = Math.round((deltaX / distance) * strength);
         offsetY = Math.round((deltaY / distance) * strength);
       }
 
-      pupils.forEach((pupil) => {
-        pupil.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-      });
+      trigger.style.setProperty("--pointer-gaze", `translate(${offsetX}px, ${offsetY}px)`);
+      trigger.classList.toggle("is-tracking-pointer", isTracking);
     });
+  };
+
+  const requestGazeUpdate = () => {
+    if (pointer && !gazeFrame) gazeFrame = window.requestAnimationFrame(updateGaze);
   };
 
   document.addEventListener("pointermove", (event) => {
     if (!finePointer.matches || event.pointerType === "touch") return;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (!gazeFrame) gazeFrame = window.requestAnimationFrame(updateGaze);
+    pointer = { x: event.clientX, y: event.clientY };
+    requestGazeUpdate();
   }, { passive: true });
 
-  document.documentElement.addEventListener("mouseleave", centerEyes);
-  window.addEventListener("blur", centerEyes);
-  finePointer.addEventListener("change", centerEyes);
+  document.documentElement.addEventListener("mouseleave", resetGaze);
+  window.addEventListener("blur", resetGaze);
+  window.addEventListener("scroll", requestGazeUpdate, { passive: true });
+  window.addEventListener("resize", requestGazeUpdate);
+  finePointer.addEventListener("change", resetGaze);
 
   dismissSpeech.addEventListener("click", (event) => {
     event.stopPropagation();

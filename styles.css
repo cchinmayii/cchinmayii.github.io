@@ -509,6 +509,21 @@ html[data-theme="dark"] .pixel-character__outline {
   transition: transform 80ms steps(1, end);
 }
 
+.network-character.is-tracking-pointer .pixel-character__pupil {
+  transform: var(--pointer-gaze);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .network-character:not(.is-tracking-pointer) .pixel-character__pupil {
+    animation: pixel-look-around 9s steps(1, end) infinite;
+  }
+
+  .network-character--magenta:not(.is-tracking-pointer) .pixel-character__pupil {
+    animation-duration: 11s;
+    animation-delay: -3s;
+  }
+}
+
 .network-character--magenta .pixel-character__eye-unit {
   animation-delay: -2.3s;
 }
@@ -747,6 +762,24 @@ html[data-theme="dark"] .pixel-character__outline {
   92%,
   95% {
     transform: scaleY(0.12);
+  }
+}
+
+@keyframes pixel-look-around {
+  0%, 32%, 70%, 100% {
+    transform: translate(0, 0);
+  }
+  12% {
+    transform: translate(-2px, -1px);
+  }
+  45% {
+    transform: translate(2px, 0);
+  }
+  58% {
+    transform: translate(1px, 2px);
+  }
+  85% {
+    transform: translate(-1px, 1px);
   }
 }
 
