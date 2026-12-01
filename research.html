@@ -9,6 +9,30 @@
     <title>Research - Chinmayi Subramanya</title>
     <link rel="icon" href="assets/favicon.png?v=7" type="image/png" sizes="256x256" />
     <link rel="stylesheet" href="styles.css?v=63" />
+    <style>
+      @media (width > 780px) {
+        .publication-item {
+          grid-template-columns: 72px minmax(0, 1fr);
+        }
+      }
+
+      .item-meta {
+        letter-spacing: 0.02em;
+        text-transform: none;
+      }
+
+      .item-meta time {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 22px;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      .publication-summary {
+        max-width: none;
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -82,19 +106,31 @@
         <div class="subsection">
           <h2 class="research-subheading">Papers</h2>
           <article class="publication-item">
-            <div class="item-meta">In preparation</div>
+            <div class="item-meta">
+              <time datetime="2026">2026</time>
+              <span>Preprint</span>
+            </div>
             <div class="item-body">
-              <h3>Spectral Properties of Ensnarled Networks</h3>
-              <p class="authors"><strong>Chinmayi Subramanya</strong> · Yu Tian · Carl D. Modes</p>
+              <h3>
+                <a href="https://arxiv.org/abs/2611.38295" target="_blank" rel="noreferrer">STEM: A Spectral Theory of Ensnarlment Modes</a>
+              </h3>
+              <p class="authors"><strong>Chinmayi Subramanya</strong>, Yu Tian, Carl D. Modes</p>
+              <p class="publication-summary">
+                A spectral framework for quantifying topological linking in spatial networks, characterizing global ensnarlment and individual edge contributions, and identifying strategies for unlinking through targeted edge cuts.
+              </p>
+              <a class="inline-link external-link" href="https://arxiv.org/abs/2611.38295" target="_blank" rel="noreferrer">Read on arXiv</a>
             </div>
           </article>
           <article class="publication-item">
-            <div class="item-meta">Preprint · 2026</div>
+            <div class="item-meta">
+              <time datetime="2026">2026</time>
+              <span>Preprint</span>
+            </div>
             <div class="item-body">
               <h3>
                 <a href="https://arxiv.org/abs/2606.05153" target="_blank" rel="noreferrer">GEMINI: Generalized Ensnarlment Measure from Incomplete-linkage of Network-network Interactions</a>
               </h3>
-              <p class="authors">Yu Tian · <strong>Chinmayi Subramanya</strong> · Carl D. Modes</p>
+              <p class="authors">Yu Tian, <strong>Chinmayi Subramanya</strong>, Carl D. Modes</p>
               <p class="publication-summary">
                 A topology- and geometry-aware operator for characterizing incomplete linking and spatial associations between edges, tested on synthetic lattices and mouse brain vasculature.
               </p>
